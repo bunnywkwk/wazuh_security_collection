@@ -15,3 +15,8 @@ agent_admin_command_paths:
   - /usr/sbin/setenforce
   - /usr/bin/firewall-cmd
   - /usr/sbin/auditctl
+
+## Identity & Access Management
+
+### SEC-F-020 folders searched for authorized_keys files
+agent_authorized_keys_dirs: [/root/.ssh, /home]

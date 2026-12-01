@@ -1,0 +1,17 @@
+---
+# shadow without diff: it would copy password hashes into the record
+- name: "SEC-F-007 | FIM | Watch account files"
+  when: agent_account_watch
+  tags:
+    - identity_access
+    - sec_f_007
+    - fim
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "    <!-- {mark} SEC-F-007 -->"
+    insertafter: '^\s*<syscheck>'
+    backup: true
+    block: |2
+          <directories whodata="yes" report_changes="yes">/etc/passwd</directories>
+          <directories whodata="yes">/etc/shadow</directories>
+  notify: Restart wazuh-agent

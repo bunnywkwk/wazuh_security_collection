@@ -1,0 +1,16 @@
+---
+- name: "GROUP | WHODATA | eBPF provider for SEC-F-007, 008, 020"
+  ansible.builtin.import_tasks:
+    file: whodata.yml
+
+- name: "GROUP | SEC-F-007 | Account changes"
+  ansible.builtin.import_tasks:
+    file: sec_f_007.yml
+
+- name: "GROUP | SEC-F-008 | Group changes"
+  ansible.builtin.import_tasks:
+    file: sec_f_008.yml
+
+- name: "GROUP | SEC-F-020 | Credential changes"
+  ansible.builtin.import_tasks:
+    file: sec_f_020.yml

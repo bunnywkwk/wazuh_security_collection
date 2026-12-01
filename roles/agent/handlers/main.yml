@@ -11,3 +11,8 @@
   when: "'immutable' in (agent_augenrules.stdout + agent_augenrules.stderr)"
   ansible.builtin.debug:
     msg: "Audit is immutable on {{ inventory_hostname }}: the SEC-F-006 rule loads after a reboot."
+
+- name: Restart wazuh-agent
+  ansible.builtin.systemd_service:
+    name: wazuh-agent
+    state: restarted

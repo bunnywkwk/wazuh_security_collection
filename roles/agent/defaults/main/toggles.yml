@@ -1,3 +1,9 @@
 ---
 ## Privileged Activity
 agent_admin_commands: true   # SEC-F-006 audit rule, read by built-in 80792
+
+## Identity & Access Management
+# FIM whodata (eBPF), read by built-in 550 / 553 / 554
+agent_account_watch: true      # SEC-F-007 /etc/passwd, /etc/shadow
+agent_group_watch: true        # SEC-F-008 /etc/group, /etc/gshadow
+agent_credential_watch: true   # SEC-F-020 sudoers, authorized_keys (+ /etc/shadow when SEC-F-007 is off)

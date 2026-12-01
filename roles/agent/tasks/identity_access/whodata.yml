@@ -1,0 +1,19 @@
+---
+# One setting for all of FIM: whodata over eBPF gives the account and program behind each change, no auditd plugin.
+# eBPF needs a kernel with BTF (RHEL 8.10, 9, 10); a failed health check falls back to audit mode.
+- name: "WHODATA | FIM | Use eBPF for whodata"
+  when: agent_account_watch or agent_group_watch or agent_credential_watch
+  tags:
+    - identity_access
+    - whodata
+    - fim
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "    <!-- {mark} whodata eBPF -->"
+    insertafter: '^\s*<syscheck>'
+    backup: true
+    block: |2
+          <whodata>
+            <provider>ebpf</provider>
+          </whodata>
+  notify: Restart wazuh-agent

@@ -1,0 +1,17 @@
+---
+# gshadow without diff: it would copy group password hashes into the record
+- name: "SEC-F-008 | FIM | Watch group files"
+  when: agent_group_watch
+  tags:
+    - identity_access
+    - sec_f_008
+    - fim
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "    <!-- {mark} SEC-F-008 -->"
+    insertafter: '^\s*<syscheck>'
+    backup: true
+    block: |2
+          <directories whodata="yes" report_changes="yes">/etc/group</directories>
+          <directories whodata="yes">/etc/gshadow</directories>
+  notify: Restart wazuh-agent

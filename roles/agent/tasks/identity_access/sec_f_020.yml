@@ -1,0 +1,22 @@
+---
+# /etc/shadow only when SEC-F-007 does not watch it: the same path set twice clashes
+- name: "SEC-F-020 | FIM | Watch credential files"
+  when: agent_credential_watch
+  tags:
+    - identity_access
+    - sec_f_020
+    - fim
+  vars:
+    agent_keys_dirs: "{{ agent_authorized_keys_dirs | join(',') }}"
+  ansible.builtin.blockinfile:
+    path: /var/ossec/etc/ossec.conf
+    marker: "    <!-- {mark} SEC-F-020 -->"
+    insertafter: '^\s*<syscheck>'
+    backup: true
+    block: |2
+      {% if not agent_account_watch %}
+          <directories whodata="yes">/etc/shadow</directories>
+      {% endif %}
+          <directories whodata="yes" report_changes="yes">/etc/sudoers,/etc/sudoers.d</directories>
+          <directories whodata="yes" report_changes="yes" restrict="authorized_keys$">{{ agent_keys_dirs }}</directories>
+  notify: Restart wazuh-agent

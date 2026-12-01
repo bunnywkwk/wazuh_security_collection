@@ -2,3 +2,7 @@
 - name: Run group - Privileged Activity
   ansible.builtin.import_tasks:
     file: privileged_activity/main.yml
+
+- name: Run group - Identity & Access Management
+  ansible.builtin.import_tasks:
+    file: identity_access/main.yml
